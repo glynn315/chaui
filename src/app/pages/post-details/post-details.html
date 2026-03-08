@@ -1,0 +1,88 @@
+<div class="page-wrapper">
+
+    <header class="page-header">
+        <h1 class="page-title">Content Studio</h1>
+    </header>
+
+    <div class="layout">
+        <div class="panel panel-image">
+        <div class="upload-zone"
+            [class.has-image]="form.image_posting"
+            (click)="fileInput.click()"
+            (dragover)="$event.preventDefault()"
+            (drop)="onDrop($event)">
+
+            <input #fileInput type="file" accept="image/*"
+                (change)="onFileSelected($event)" hidden/>
+
+            <ng-container *ngIf="!form.image_posting">
+            <p>Click or Drop Image Here</p>
+            </ng-container>
+
+            <ng-container *ngIf="form.image_posting">
+            <img [src]="form.image_posting" class="image-preview"/>
+            </ng-container>
+
+        </div>
+        </div>
+        <div class="panel panel-form">
+        <form (ngSubmit)="createPost()">
+
+            <textarea
+            placeholder="Write description..."
+            [(ngModel)]="form.image_details"
+            name="image_details"
+            rows="3"
+            class="input-textarea">
+            </textarea>
+
+            <button type="submit"
+                    class="btn-submit"
+                    [disabled]="!form.image_posting">
+            Publish Post
+            </button>
+
+        </form>
+        </div>
+        <div class="panel panel-list">
+
+        <h2>Post List</h2>
+
+        <div class="post-grid">
+
+            <div *ngFor="let post of posts" class="post-card">
+
+            <div class="post-image">
+                <img [src]="post.image_posting" alt="post image">
+            </div>
+
+            <div class="post-body">
+                <p>{{ post.image_details || 'No description' }}</p>
+
+                <div class="post-meta">
+                <span>{{ post.date_posted | date:'mediumDate' }}</span>
+
+                <span class="status-badge"
+                        [ngClass]="'status-' + post.posting_status">
+                    {{ post.posting_status }}
+                </span>
+                </div>
+
+                <button class="btn-delete"
+                        (click)="deletePost(post.id!)">
+                Delete
+                </button>
+            </div>
+
+            </div>
+
+        </div>
+
+        <button class="btn-webhook" (click)="sendWebhook()">
+            Trigger Webhook
+        </button>
+
+        </div>
+
+    </div>
+</div>
